@@ -1,0 +1,31 @@
+<%- include("partials/top", { title: "User Management", active: "home" }) %>
+<main class="wb-main">
+  <div class="wb-head">
+    <p class="wb-kicker">Lab · Experiment 13A</p>
+    <h1>User Management System</h1>
+    <p class="wb-lead">Users are saved in MongoDB. Passwords are hashed with bcrypt before they are stored, and never sent back.</p>
+  </div>
+  <div class="exp13-pair">
+    <section class="wb-card">
+      <div class="wb-auth-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg></div>
+      <h2>Register</h2>
+      <form action="/signup" method="POST">
+        <label class="wb-field"><span>Username</span><input name="username" placeholder="Username" autocomplete="username" required></label>
+        <label class="wb-field"><span>Email</span><input type="email" name="email" placeholder="Email" autocomplete="email" required></label>
+        <label class="wb-field"><span>Password</span><input type="password" name="password" placeholder="Password" autocomplete="new-password" required></label>
+        <button class="primary" style="width:100%">Sign Up</button>
+      </form>
+    </section>
+    <section class="wb-card">
+      <div class="wb-auth-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      <h2>Login</h2>
+      <form action="/login" method="POST">
+        <label class="wb-field"><span>Username</span><input name="username" placeholder="Username" autocomplete="username" required></label>
+        <label class="wb-field"><span>Password</span><input type="password" name="password" placeholder="Password" autocomplete="current-password" required></label>
+        <button class="primary" style="width:100%">Login</button>
+      </form>
+      <p class="wb-muted wb-small" style="margin-top:14px"><a href="/users">Show all users</a></p>
+    </section>
+  </div>
+</main>
+<%- include("partials/foot") %>

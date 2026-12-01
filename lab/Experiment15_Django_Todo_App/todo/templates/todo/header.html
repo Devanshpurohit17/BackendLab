@@ -1,0 +1,14 @@
+{% load static %}
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="{% url 'task_list' %}">
+      <img src="{% static 'todo/images/logo.png' %}" alt="Task Tracker logo" width="40" height="40" class="tracker-logo">
+      <span><strong>Task Tracker</strong><small>Experiment 15 · Django</small></span>
+    </a>
+    <nav class="wb-nav" aria-label="Main">
+      <a href="{% url 'task_list' %}" {% if request.resolver_match.url_name == 'task_list' %}aria-current="page"{% endif %}>Tasks</a>
+      <a href="{% url 'add_task' %}" {% if request.resolver_match.url_name == 'add_task' %}aria-current="page"{% endif %}>Add task</a>
+    </nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>

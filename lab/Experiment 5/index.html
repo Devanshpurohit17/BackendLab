@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exp 5 - JavaScript Demo</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="workbench.js"></script>
+</head>
+<body class="wb exp5">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">JS</span><span>Experiment 5<small>arrays, objects and functions</small></span></a>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main">
+  <div class="wb-head">
+    <p class="wb-kicker">Lab · Experiment 5</p>
+    <h1>JavaScript Demo</h1>
+    <p class="wb-lead">Three scripts run when the page loads. Everything they print with <code>console.log</code> is copied into the console below. You can also press <kbd>F12</kbd>.</p>
+  </div>
+  <div class="exp5-layout">
+    <aside class="wb-card flat">
+      <h2>Scripts on this page</h2>
+      <ol class="exp5-files">
+        <li><code>script.js</code><span>Arrays, objects and functions</span></li>
+        <li><code>script2.js</code><span>More array and object practice</span></li>
+        <li><code>library.js</code><span>A small library manager</span></li>
+      </ol>
+      <p class="wb-muted wb-small" id="lines">0 lines printed</p>
+    </aside>
+    <div class="wb-console">
+      <div class="wb-console-bar"><i></i><i></i><i></i>console output</div>
+      <pre id="out"></pre>
+    </div>
+  </div>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>CSFS3008P Backend Development</span></div></footer>
+<script>
+  // Copy console.log output onto the page
+  const realLog = console.log;
+  console.log = function (...args) {
+    realLog(...args);
+    document.getElementById("out").textContent +=
+      args.map((a) => (typeof a === "string" ? a : JSON.stringify(a))).join(" ") + "\n";
+    const count = document.getElementById("out").textContent.split("\n").length - 1;
+    document.getElementById("lines").textContent = count + " lines printed";
+  };
+</script>
+<script src="script.js"></script>
+<script src="script2.js"></script>
+<script src="library.js"></script>
+</body>
+</html>

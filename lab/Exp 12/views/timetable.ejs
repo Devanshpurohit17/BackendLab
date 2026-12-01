@@ -1,0 +1,22 @@
+<%- include("partials/top", { title: "Timetable", active: "timetable" }) %>
+<main class="wb-main">
+  <div class="wb-head">
+    <p class="wb-kicker">Task 4 · EJS loop</p>
+    <h1>Course Timetable</h1>
+    <p class="wb-lead">Each row is rendered by an EJS <code>forEach</code> over the timetable array on the server.</p>
+  </div>
+  <div class="wb-table-wrap">
+    <table class="wb-table">
+      <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Faculty</th></tr></thead>
+      <tbody>
+      <% timetable.forEach((row) => { %>
+        <tr>
+          <td><b><%= row.day %></b></td><td class="wb-mono"><%= row.time %></td>
+          <td><%= row.subject %></td><td><%= row.faculty %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+</main>
+<%- include("partials/foot") %>

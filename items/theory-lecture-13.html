@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 13: SQL and MongoDB | BackendLab</title>
+<meta name="description" content="Do the same student queries in PostgreSQL and MongoDB.">
+<link rel="stylesheet" href="../assets/workbench.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/workbench.js"></script>
+</head>
+<body class="wb site">
+<a class="site-skip" href="#main">Skip to content</a>
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="../index.html"><span class="wb-logo">&lt;/&gt;</span><span>BackendLab<small>Devansh Purohit · CSFS3008P</small></span></a>
+    <nav class="wb-nav" aria-label="Main">
+      <a href="../index.html#lab">Lab</a><a href="../index.html#lectures">Lectures</a><a href="../index.html#assignments">Assignments</a><a href="https://github.com/Devanshpurohit17/BackendLab">GitHub</a>
+    </nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main id="main" class="wb-main">
+<nav class="site-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../index.html#lectures">Theory lectures</a><span>/</span><span aria-current="page">Lecture 13</span></nav>
+<div class="wb-head site-item-head">
+  <p class="wb-kicker">Lecture · Lecture 13</p>
+  <h1>SQL and MongoDB</h1>
+  <p class="wb-lead">Do the same student queries in PostgreSQL and MongoDB.</p>
+  <ul class="site-tags"><li>Node.js</li><li>MongoDB</li><li>PostgreSQL</li></ul>
+  <div class="wb-row site-actions"><a class="wb-btn" href="https://github.com/Devanshpurohit17/BackendLab/tree/main/theory/lecture%2013"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.5 9.5 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .4 1 .2 2 .1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>View code</a><a class="wb-btn ghost" href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/lecture%2013/README.md">README</a></div>
+</div>
+<p class="wb-alert info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>This project runs on a server, so it cannot run on GitHub Pages. Follow the steps below to run it on your computer.</p>
+<div class="site-cols"><section class="site-block"><h2>How to run</h2><pre class="wb-code">psql -d student_management -f students.sql
+npm install
+npm start</pre><h2 style="margin-top:22px">Files</h2><ul class="site-files"><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/lecture%2013/package.json">package.json</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/lecture%2013/students.js">students.js</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/lecture%2013/students.sql">students.sql</a></li></ul></section><section class="site-block"><h2>Output</h2><div class="wb-console"><div class="wb-console-bar"><i></i><i></i><i></i>recorded output</div><pre># PostgreSQL
+{&quot;name&quot;:&quot;Aarav&quot;,&quot;email&quot;:&quot;aarav@example.com&quot;}
+{&quot;name&quot;:&quot;Rohan&quot;,&quot;email&quot;:&quot;rohan@example.com&quot;}
+
+{&quot;name&quot;:&quot;Diya&quot;,&quot;enrollment_date&quot;:&quot;2024-08-05T00:00:00.000Z&quot;}
+{&quot;name&quot;:&quot;Rohan&quot;,&quot;enrollment_date&quot;:&quot;2024-08-06T00:00:00.000Z&quot;}
+{&quot;name&quot;:&quot;Kabir&quot;,&quot;enrollment_date&quot;:&quot;2025-08-01T00:00:00.000Z&quot;}
+
+{&quot;id&quot;:1,&quot;name&quot;:&quot;Aarav&quot;,&quot;branch&quot;:&quot;CSE&quot;}
+{&quot;id&quot;:2,&quot;name&quot;:&quot;Diya&quot;,&quot;branch&quot;:&quot;CSE&quot;}
+{&quot;id&quot;:3,&quot;name&quot;:&quot;Rohan&quot;,&quot;branch&quot;:&quot;CSE&quot;}
+{&quot;id&quot;:4,&quot;name&quot;:&quot;Meera&quot;,&quot;branch&quot;:&quot;IT&quot;}
+
+# MongoDB
+CSE students: [ &#x27;Aarav&#x27;, &#x27;Rohan&#x27; ]
+After January 2024: [ &#x27;Diya&#x27;, &#x27;Rohan&#x27; ]
+After update and delete: [ &#x27;Diya&#x27;, &#x27;Rohan&#x27; ]</pre></div></section></div>
+<nav class="site-pager" aria-label="More items"><a class="wb-card link" href="theory-lecture-8.html"><span class="wb-label">Previous</span>Lecture 8: Server-side rendering</a><a class="wb-card link next" href="theory-lecture-14.html"><span class="wb-label">Next</span>Lecture 14: Schema design and normalization</a></nav>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><p>Server programs cannot run on GitHub Pages, so their recorded test output is shown on each item page. The code and written answers in this repository were generated with the help of an AI tool, as disclosed under the course AI policy.</p><p>&copy; 2026 Devansh Purohit</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecture 7 - Web Storage and JSON</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="workbench.js"></script>
+</head>
+<body class="wb l7">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">{ }</span><span>Lecture 7<small>web storage and JSON</small></span></a>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main">
+  <div class="wb-head">
+    <p class="wb-kicker">Theory · Lecture 7</p>
+    <h1>localStorage, sessionStorage and JSON</h1>
+    <p class="wb-lead">Storage holds only strings, so the object is saved with <code>JSON.stringify</code> and read back with <code>JSON.parse</code>.</p>
+  </div>
+  <div class="l7-layout">
+    <section class="wb-card">
+      <h2>Save a value</h2>
+      <label class="wb-field"><span>Your name</span><input id="name" placeholder="Your name" aria-label="Name"></label>
+      <div class="l7-buttons">
+        <button id="saveLocal" type="button" class="primary">Save in localStorage</button>
+        <button id="saveSession" type="button">Save in sessionStorage</button>
+        <button id="remove" type="button" class="danger">Remove</button>
+      </div>
+      <div class="l7-compare">
+        <div><span class="wb-badge ok">localStorage</span><p>Stays after the tab is closed.</p></div>
+        <div><span class="wb-badge info">sessionStorage</span><p>Cleared when the tab is closed.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Stored values</h2>
+      <div class="wb-console">
+        <div class="wb-console-bar"><i></i><i></i><i></i>key: lecture7-user</div>
+        <pre id="out"></pre>
+      </div>
+      <p class="wb-muted wb-small" style="margin-top:12px">Reload the page: both remain. Close the tab and open it again: only localStorage remains.</p>
+    </section>
+  </div>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>CSFS3008P Backend Development</span></div></footer>
+<script>
+  const KEY = "lecture7-user";
+  const input = document.getElementById("name");
+
+  // Storage holds only strings, so objects are converted to JSON
+  const save = (storage) => {
+    storage.setItem(KEY, JSON.stringify({ name: input.value, savedAt: new Date().toISOString() }));
+    show();
+  };
+  const read = (storage) => JSON.parse(storage.getItem(KEY));
+  function show() {
+    document.getElementById("out").textContent =
+      JSON.stringify({ local: read(localStorage), session: read(sessionStorage) }, null, 2);
+  }
+
+  document.getElementById("saveLocal").onclick = () => save(localStorage);
+  document.getElementById("saveSession").onclick = () => save(sessionStorage);
+  document.getElementById("remove").onclick = () => {
+    localStorage.removeItem(KEY);
+    sessionStorage.removeItem(KEY);
+    show();
+  };
+  window.addEventListener("storage", show); // runs when another tab changes localStorage
+  show();
+</script>
+</body>
+</html>

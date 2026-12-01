@@ -1,0 +1,135 @@
+{
+ "lab/Exp 12": [
+  "GET / -> 200 (HTML, 485 chars)",
+  "GET /text -> 200 Devansh Purohit, 590017030, CSE",
+  "GET /html -> 200 (HTML, 46 chars)",
+  "GET /json -> 200 {\"name\":\"Devansh Purohit\",\"rollNumber\":\"590017030\",\"branch\":\"CSE\"}",
+  "GET /calculate?op=add&a=5&b=3 -> 200 {\"op\":\"add\",\"a\":5,\"b\":3,\"result\":8}",
+  "GET /calculate?op=power&a=2&b=5 -> 200 {\"op\":\"power\",\"a\":2,\"b\":5,\"result\":32}",
+  "GET /calculate?op=modulus&a=7&b=4 -> 200 {\"op\":\"modulus\",\"a\":7,\"b\":4,\"result\":3}",
+  "GET /calculate?op=divide&a=1&b=0 -> 400 {\"error\":\"Cannot divide by zero\"}",
+  "GET /calculate?op=toString&a=1&b=2 -> 400 {\"error\":\"Unknown operation\"}",
+  "GET /students -> 200 [{\"id\":1,\"name\":\"Aarav\",\"course\":\"CSE\"},{\"id\":2,\"name\":\"Diya\",\"course\":\"IT\"}]",
+  "GET /students/9 -> 404 {\"error\":\"Student not found\"}",
+  "POST /students/add -> 201 {\"id\":3,\"name\":\"Kabir\",\"course\":\"ME\"}",
+  "POST /students/add -> 400 {\"error\":\"name and course are required\"}",
+  "GET /timetable -> 200 (HTML, 626 chars)",
+  "POST /register -> 200 (HTML, 281 chars)",
+  "POST /register -> 400 (HTML, 575 chars)"
+ ],
+ "lab/Exp 12B": [
+  "GET /dashboard -> 302 Found. Redirecting to /login",
+  "POST /register -> 302 Found. Redirecting to /login",
+  "POST /register -> 400 (HTML, 491 chars)",
+  "POST /login -> 401 (HTML, 484 chars)",
+  "POST /login -> 401 (HTML, 484 chars)",
+  "POST /login -> 302 Found. Redirecting to /dashboard",
+  "GET /dashboard -> 200 (HTML, 260 chars)",
+  "POST /logout -> 302 Found. Redirecting to /login",
+  "GET /dashboard -> 302 Found. Redirecting to /login",
+  "POST /add -> 302 Found. Redirecting to /",
+  "GET / -> 200 (HTML, 575 chars)",
+  "POST /theme -> 302 Found. Redirecting to /",
+  "GET / -> 200 (HTML, 574 chars)",
+  "POST /delete/0 -> 302 Found. Redirecting to /",
+  "GET / -> 200 (HTML, 435 chars)"
+ ],
+ "lab/Experiment13A": [
+  "GET / -> 200 (HTML, 732 chars)",
+  "POST /signup -> 201 (HTML, 183 chars)",
+  "POST /signup -> 409 (HTML, 182 chars)",
+  "POST /signup -> 400 (HTML, 173 chars)",
+  "POST /login -> 200 (HTML, 195 chars)",
+  "POST /login -> 401 (HTML, 178 chars)",
+  "POST /login -> 401 (HTML, 178 chars)",
+  "GET /users -> 200 (HTML, 256 chars)"
+ ],
+ "lab/BackendLabExam": [
+  "GET /notes -> 200 (HTML, 446 chars)",
+  "POST /notes -> 400 (HTML, 554 chars)",
+  "POST /notes -> 302 Found. Redirecting to /notes",
+  "GET /notes?category=Study -> 200 (HTML, 714 chars)",
+  "GET /notes?category=Nope -> 200 (HTML, 485 chars)",
+  "POST /notes/bad/delete -> 400 (HTML, 15 chars)",
+  "POST /notes/6b054ec0d8c41d6abc806376/delete -> 302 Found. Redirecting to /notes",
+  "GET /notes -> 200 (HTML, 446 chars)"
+ ],
+ "theory/lecture 3": [
+  "GET / -> 200 (HTML, 37 chars)",
+  "GET /students -> 200 [{\"id\":1,\"name\":\"Aarav\",\"branch\":\"CSE\"},{\"id\":2,\"name\":\"Diya\",\"branch\":\"ECE\"},{\"id\":3,\"name\":\"Rohan\",\"branch\":\"CSE\"}]",
+  "GET /students/2 -> 200 {\"id\":2,\"name\":\"Diya\",\"branch\":\"ECE\"}",
+  "GET /students/99 -> 404 {\"error\":\"Student not found\"}",
+  "GET /students/branch/cse -> 200 [{\"id\":1,\"name\":\"Aarav\",\"branch\":\"CSE\"},{\"id\":3,\"name\":\"Rohan\",\"branch\":\"CSE\"}]",
+  "GET /html -> 200 (HTML, 55 chars)",
+  "GET /page -> 200 (HTML, 206 chars)",
+  "GET /students -> 200 [{\"branch\":\"CSE\",\"id\":1,\"name\":\"Aarav\"},{\"branch\":\"ECE\",\"id\":2,\"name\":\"Diya\"}]",
+  "GET /students/9 -> 404 {\"error\":\"Student not found\"}",
+  "POST /students -> 201 {\"branch\":\"IT\",\"id\":3,\"name\":\"Rohan\"}",
+  "POST /students -> 400 {\"error\":\"name and branch are required\"}",
+  "GET /students/3 -> 200 {\"branch\":\"IT\",\"id\":3,\"name\":\"Rohan\"}"
+ ],
+ "theory/lecture 5": [
+  "GET /courses -> 200 [{\"title\":\"Backend Development\",\"credits\":4,\"department\":\"CSE\",\"id\":1},{\"title\":\"Digital Electronics\",\"credits\":3,\"department\":\"ECE\",\"id\":2}]",
+  "GET /courses?department=CSE -> 200 [{\"title\":\"Backend Development\",\"credits\":4,\"department\":\"CSE\",\"id\":1}]",
+  "POST /courses -> 201 {\"title\":\"DBMS\",\"credits\":4,\"department\":\"CSE\",\"id\":3}",
+  "PUT /courses/3 -> 200 {\"title\":\"DBMS\",\"credits\":3,\"department\":\"IT\",\"id\":3}",
+  "DELETE /courses/3 -> 204",
+  "GET /courses/3 -> 404 {\"detail\":\"Course not found\"}",
+  "POST /courses -> 422 {\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"credits\"],\"msg\":\"Input should be less than or equal to 6\",\"input\":99,\"ctx\":{\"le\":6}}]}",
+  "GET /docs -> 200 (HTML, 1009 chars)",
+  "GET /redoc -> 200 (HTML, 891 chars)"
+ ],
+ "theory/lecture 6": [
+  "GET /visits -> 200 {\"visits\":1}",
+  "GET /visits -> 200 {\"visits\":2}",
+  "GET /profile -> 401 {\"error\":\"Please log in\"}",
+  "POST /login -> 200 {\"message\":\"Logged in\"}",
+  "GET /profile -> 200 {\"username\":\"devansh\"}",
+  "POST /logout -> 200 {\"message\":\"Logged out\"}",
+  "GET /profile -> 401 {\"error\":\"Please log in\"}",
+  "GET /set-cookie -> 200 {\"message\":\"Cookie set\"}",
+  "GET /get-cookie -> 200 {\"language\":\"en\"}",
+  "GET /welcome?user=Devansh&role=student -> 200 {\"message\":\"Welcome Devansh, your role is student\"}"
+ ],
+ "theory/lecture 8": [
+  "GET / -> 200 (HTML, 491 chars)",
+  "GET /about -> 200 (HTML, 243 chars)",
+  "GET /style.css -> 200 (HTML, 182 chars)",
+  "GET / -> 200 (HTML, 251 chars)",
+  "GET /static/images/server.svg -> 200 (HTML, 279 chars)"
+ ],
+ "theory/Lecture19_RESTful_APIs": [
+  "POST /students -> 201 {\"name\":\"Aarav\",\"email\":\"aarav@example.com\",\"branch\":\"CSE\",\"department\":\"Computing\",\"id\":1}",
+  "POST /students -> 409 {\"detail\":\"Email already exists\"}",
+  "POST /students -> 422 {\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\",\"email\"],\"msg\":\"value is not a valid email address: An email address must have an @-sign.\",\"input\":\"bad\",\"ctx\":{\"reason\":\"An email address must have an @-sign.\"}}]}",
+  "POST /students -> 201 {\"name\":\"Diya\",\"email\":\"diya@example.com\",\"branch\":\"IT\",\"department\":\"Computing\",\"id\":2}",
+  "GET /students?page=1&limit=1 -> 200 {\"items\":[{\"name\":\"Aarav\",\"email\":\"aarav@example.com\",\"branch\":\"CSE\",\"department\":\"Computing\",\"id\":1}],\"page\":1,\"limit\":1,\"total\":2,\"total_pages\":2}",
+  "GET /students?branch=IT&search=diy -> 200 {\"items\":[{\"name\":\"Diya\",\"email\":\"diya@example.com\",\"branch\":\"IT\",\"department\":\"Computing\",\"id\":2}],\"page\":1,\"limit\":10,\"total\":1,\"total_pages\":1}",
+  "GET /students?search=%25 -> 200 {\"items\":[],\"page\":1,\"limit\":10,\"total\":0,\"total_pages\":0}",
+  "PUT /students/2 -> 409 {\"detail\":\"Email already exists\"}",
+  "PUT /students/1 -> 200 {\"name\":\"Aarav\",\"email\":\"aarav@example.com\",\"branch\":\"ECE\",\"department\":\"Computing\",\"id\":1}",
+  "POST /courses -> 201 {\"code\":\"CSFS3008P\",\"title\":\"Backend Development\",\"id\":1}",
+  "POST /courses -> 409 {\"detail\":\"Course code already exists\"}",
+  "POST /students/1/enrollments -> 201 {\"id\":1,\"course\":{\"code\":\"CSFS3008P\",\"title\":\"Backend Development\",\"id\":1}}",
+  "POST /students/1/enrollments -> 409 {\"detail\":\"Already enrolled\"}",
+  "POST /students/1/enrollments -> 404 {\"detail\":\"Course not found\"}",
+  "GET /students/1/enrollments -> 200 [{\"id\":1,\"course\":{\"code\":\"CSFS3008P\",\"title\":\"Backend Development\",\"id\":1}}]",
+  "DELETE /students/1 -> 204",
+  "GET /students/1 -> 404 {\"detail\":\"Student not found\"}",
+  "GET /docs -> 200 (HTML, 1021 chars)"
+ ],
+ "theory/Lecture26_Django_Framework": [
+  "GET / -> 200 {\"message\": \"Welcome to the Student Management API\", \"version\": \"1.0\", \"status\": \"running\"}",
+  "GET /welcome/ -> 200 (HTML, 46 chars)",
+  "GET /health/ -> 200 {\"status\": \"ok\"}"
+ ],
+ "theory/Lecture_37_Deployment_Environments": [
+  "GET /health -> 200 {\"status\":\"healthy\",\"environment\":\"staging\"}",
+  "GET /config -> 200 {\"environment\":\"staging\",\"apiKeySet\":true}",
+  "APP_ENV=production without API_KEY -> exits with: API_KEY is required in production"
+ ],
+ "theory/lecture 4": [
+  "[\n  { id: 1, name: 'Aarav', branch: 'CSE' },\n  { id: 3, name: 'Rohan', branch: 'CSE' }\n]",
+  "1. All students\n[{\"id\":1,\"name\":\"Aarav\",\"branch\":\"CSE\"},{\"id\":2,\"name\":\"Diya\",\"branch\":\"ECE\"},{\"id\":3,\"name\":\"Rohan\",\"branch\":\"CSE\"}]\n2. Student 3\n{\"id\":3,\"name\":\"Rohan\",\"branch\":\"CSE\"}\n3. Unknown student\n{\"error\":\"Student not found\"} status=404\n4. Response headers\nHTTP/1.1 200 OK\nX-Powered-By: Express\nContent-Type: application/json; charset=utf-8\nContent-Length: 117\nETag: W/\"75-o9qnxMtTo+sd/Q4MjI4EKLUrdzo\"\nDate: Tue, 24 Nov 2026 08:46:10 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5"
+ ]
+}

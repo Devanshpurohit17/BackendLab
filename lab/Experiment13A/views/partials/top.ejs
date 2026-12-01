@@ -1,0 +1,24 @@
+<%# Shared head and navigation. Usage: include("partials/top", { title, active }) %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <%- include("workbench") %>
+  <style>
+    body.exp13 .exp13-pair { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+    body.exp13 .exp13-avatar { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--acc-soft); color: var(--acc); font: 700 .85rem var(--mono); text-transform: uppercase; margin-right: 10px; vertical-align: middle; }
+  </style>
+</head>
+<body class="wb exp13">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="/"><span class="wb-logo">db</span><span>User Management<small>Experiment 13A · MongoDB</small></span></a>
+    <nav class="wb-nav" aria-label="Main">
+      <a href="/" <%- active === "home" ? 'aria-current="page"' : "" %>>Sign up / Login</a>
+      <a href="/users" <%- active === "users" ? 'aria-current="page"' : "" %>>Users</a>
+    </nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>

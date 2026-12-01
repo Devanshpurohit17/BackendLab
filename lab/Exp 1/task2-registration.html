@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2 - Event Registration</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="workbench.js"></script>
+</head>
+<body class="wb exp1">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">&lt;/&gt;</span><span>Experiment 1<small>Task 2 · registration form</small></span></a>
+    <nav class="wb-nav" aria-label="Tasks">
+      <a href="index.html">Elements</a><a href="task1-blog.html">Task 1</a><a href="task2-registration.html" aria-current="page">Task 2</a>
+      <a href="task3-comparison.html">Task 3</a><a href="task4-gallery.html">Task 4</a><a href="task5-interactive.html">Task 5</a>
+    </nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main narrow">
+  <div class="wb-head">
+    <p class="wb-kicker">Task 2</p>
+    <h1>Event Registration</h1>
+    <p class="wb-lead">A form that uses HTML5 validation: required fields, a phone pattern, number limits and accepted file types.</p>
+  </div>
+  <form id="form" class="wb-card">
+    <fieldset>
+      <legend>Personal details</legend>
+      <div class="wb-form-grid">
+        <label class="wb-field"><span>Name</span><input name="name" required></label>
+        <label class="wb-field"><span>Email</span><input type="email" name="email" required></label>
+        <label class="wb-field"><span>Phone</span><input type="tel" name="phone" pattern="[0-9]{10}" title="10 digits" required></label>
+        <label class="wb-field"><span>Age</span><input type="number" name="age" min="16" max="100" required></label>
+      </div>
+      <label class="wb-field"><span>Profile picture</span><input type="file" name="picture" accept="image/*"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Event details</legend>
+      <label class="wb-field"><span>Event</span>
+        <select name="event" required>
+          <option value="">Select</option>
+          <optgroup label="Technical"><option>Hackathon</option><option>Backend Workshop</option></optgroup>
+          <optgroup label="Cultural"><option>Music Night</option><option>Drama</option></optgroup>
+        </select>
+      </label>
+      <p class="wb-label">Dietary preference</p>
+      <p>
+        <label class="wb-check"><input type="radio" name="diet" value="Veg" checked> Veg</label>
+        <label class="wb-check"><input type="radio" name="diet" value="Non-veg"> Non-veg</label>
+        <label class="wb-check"><input type="radio" name="diet" value="Vegan"> Vegan</label>
+      </p>
+      <p class="wb-label">Sessions</p>
+      <p>
+        <label class="wb-check"><input type="checkbox" name="session" value="Morning"> Morning</label>
+        <label class="wb-check"><input type="checkbox" name="session" value="Afternoon"> Afternoon</label>
+      </p>
+      <label class="wb-field"><span>Experience (1-10)</span><input type="range" name="experience" min="1" max="10" value="5"></label>
+      <label class="wb-field"><span>Special requests</span><textarea name="requests" rows="3"></textarea></label>
+    </fieldset>
+    <button class="primary">Register</button>
+  </form>
+  <p id="result" role="status" class="exp1-result"></p>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Experiment 1 · Task 2</span><a href="index.html">Back to Experiment 1</a></div></footer>
+<script>
+  document.getElementById("form").addEventListener("submit", function (event) {
+    event.preventDefault(); // there is no server in this experiment
+    const data = new FormData(event.target);
+    const result = document.getElementById("result");
+    result.textContent = data.get("name") + " registered for " + data.get("event");
+    result.className = "wb-alert success exp1-result";
+  });
+</script>
+</body>
+</html>

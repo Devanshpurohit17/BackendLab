@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 4 - Multimedia Gallery</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="workbench.js"></script>
+</head>
+<body class="wb exp1">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">&lt;/&gt;</span><span>Experiment 1<small>Task 4 · multimedia gallery</small></span></a>
+    <nav class="wb-nav" aria-label="Tasks">
+      <a href="index.html">Elements</a><a href="task1-blog.html">Task 1</a><a href="task2-registration.html">Task 2</a>
+      <a href="task3-comparison.html">Task 3</a><a href="task4-gallery.html" aria-current="page">Task 4</a><a href="task5-interactive.html">Task 5</a>
+    </nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main">
+  <div class="wb-head">
+    <p class="wb-kicker">Task 4</p>
+    <h1>Multimedia Gallery</h1>
+    <p class="wb-lead">Responsive images with <code>picture</code>, plus audio, video, progress and meter elements.</p>
+  </div>
+  <div class="wb-grid">
+    <section class="wb-card">
+      <h2>Responsive image</h2>
+      <figure>
+        <picture>
+          <source media="(max-width: 600px)" srcset="media/small.svg">
+          <img src="media/large.svg" alt="Client sends a request to a server">
+        </picture>
+        <figcaption>The image changes below 600px width.</figcaption>
+      </figure>
+    </section>
+    <section class="wb-card">
+      <h2>Audio</h2>
+      <audio controls src="media/tone.wav"></audio>
+      <h2 style="margin-top:18px">Progress</h2>
+      <p class="exp1-meters wb-row"><label>Course <progress value="70" max="100">70%</progress></label></p>
+      <p class="exp1-meters wb-row"><label>Storage <meter value="55" min="0" max="100" high="80">55%</meter></label></p>
+    </section>
+    <section class="wb-card">
+      <h2>Video</h2>
+      <video controls width="400" poster="media/large.svg" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+      <p class="wb-muted wb-small">The video is a CC0 sample hosted by MDN and needs internet.</p>
+    </section>
+  </div>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Experiment 1 · Task 4</span><a href="index.html">Back to Experiment 1</a></div></footer>
+</body>
+</html>

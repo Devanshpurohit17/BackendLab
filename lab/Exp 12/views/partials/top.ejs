@@ -1,0 +1,21 @@
+<%# Shared page head and navigation. Usage: include("partials/top", { title, active }) %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <%- include("workbench") %>
+</head>
+<body class="wb exp12">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="/"><span class="wb-logo">ex</span><span>Experiment 12<small>Node, Express and EJS</small></span></a>
+    <nav class="wb-nav" aria-label="Main">
+      <a href="/" <%- active === "home" ? 'aria-current="page"' : "" %>>Routes</a>
+      <a href="/timetable" <%- active === "timetable" ? 'aria-current="page"' : "" %>>Timetable</a>
+      <a href="/register" <%- active === "register" ? 'aria-current="page"' : "" %>>Register</a>
+    </nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>

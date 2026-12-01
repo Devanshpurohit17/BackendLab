@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About</title>
+  <link rel="stylesheet" href="/workbench.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/workbench.js"></script>
+</head>
+<body class="wb l8">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="/"><span class="wb-logo">L8</span><span>Server-side rendering<small>Lecture 8 · Express + EJS</small></span></a>
+    <nav class="wb-nav" aria-label="Main"><a href="/">Students</a><a href="/about" aria-current="page">About</a></nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main narrow">
+  <section class="wb-card">
+    <p class="wb-kicker">About this course</p>
+    <h1><%= course %></h1>
+    <p>Lecturer: <%= lecturer %></p>
+    <a class="wb-btn primary" href="/">Students</a>
+  </section>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>Express + EJS</span></div></footer>
+</body>
+</html>

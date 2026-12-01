@@ -1,0 +1,10 @@
+/* Experiment 7: page-specific styles. The shared look comes from workbench.css. */
+body.exp7 .exp7-layout { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+body.exp7 #box { padding: 18px; border-radius: 10px; border: 1px dashed var(--line-2); background: var(--bg-2); font-weight: 600; margin-bottom: 14px; transition: background .2s, color .2s, border-color .2s; overflow-wrap: anywhere; }
+body.exp7 #box.highlight { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); border-style: solid; }
+body.exp7 .exp7-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+body.exp7 #items { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; min-height: 36px; }
+body.exp7 #items li { font: 600 .85rem var(--mono); padding: 6px 10px; border-radius: 8px; background: var(--acc-soft); color: var(--acc); animation: wb-in .2s both; }
+body.exp7 #items:empty::before { content: "Empty. Press Add item."; color: var(--faint); font-size: .9rem; }
+@media (max-width: 860px) { body.exp7 .exp7-layout { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { body.exp7 .exp7-buttons { grid-template-columns: repeat(2, 1fr); } }

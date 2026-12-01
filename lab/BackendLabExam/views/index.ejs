@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes</title>
+  <link rel="stylesheet" href="/workbench.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/workbench.js"></script>
+</head>
+<body class="wb mynotes">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="/notes"><span class="wb-logo">N</span><span>My Notes<small>Lab Exam 01 A · MongoDB</small></span></a>
+    <div class="wb-row" style="margin-left:auto">
+      <a class="wb-btn primary sm" href="/notes/new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add note</a>
+      <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+    </div>
+  </div>
+</header>
+<main class="wb-main mynotes-layout">
+  <aside class="mynotes-side">
+    <section class="wb-card flat">
+      <h2 class="mynotes-h">Filter</h2>
+      <form method="GET" action="/notes">
+        <label class="wb-field"><span>Category</span>
+          <select name="category" aria-label="Category">
+            <option value="">All categories</option>
+            <% categories.forEach((c) => { %>
+              <option <%= c === category ? "selected" : "" %>><%= c %></option>
+            <% }) %>
+          </select>
+        </label>
+        <button class="primary" style="width:100%">Filter</button>
+      </form>
+      <% if (category) { %><p style="margin:12px 0 0"><a href="/notes">Clear filter</a></p><% } %>
+    </section>
+    <section class="wb-card flat">
+      <h2 class="mynotes-h">Categories</h2>
+      <div class="mynotes-chips">
+        <a class="wb-badge <%= category ? '' : 'ok' %>" href="/notes">All</a>
+        <% categories.forEach((c) => { %>
+          <a class="wb-badge <%= c === category ? 'ok' : '' %>" href="/notes?category=<%= encodeURIComponent(c) %>"><%= c %></a>
+        <% }) %>
+      </div>
+    </section>
+  </aside>
+  <section aria-label="Notes">
+    <div class="wb-row mynotes-head">
+      <h1><%= category ? category : "All notes" %></h1>
+      <span class="wb-spacer"></span>
+      <span class="wb-badge"><%= notes.length %> <%= notes.length === 1 ? "note" : "notes" %></span>
+    </div>
+    <% if (notes.length === 0) { %><p class="wb-empty">No notes available. <a href="/notes/new">Add one</a>.</p><% } %>
+    <div class="mynotes-grid">
+    <% notes.forEach((note) => { %>
+      <div class="note wb-in">
+        <span class="wb-badge info"><%= note.category %></span>
+        <h2><%= note.title %></h2>
+        <p><%= note.content %></p>
+        <div class="note-foot">
+          <small><%= note.createdAt.toLocaleString() %></small>
+          <form action="/notes/<%= note._id %>/delete" method="POST"><button class="danger sm">Delete</button></form>
+        </div>
+      </div>
+    <% }) %>
+    </div>
+  </section>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>Express + EJS + MongoDB driver</span></div></footer>
+</body>
+</html>

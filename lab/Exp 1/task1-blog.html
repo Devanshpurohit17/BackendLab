@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 1 - Blog Post</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="workbench.js"></script>
+</head>
+<body class="wb exp1">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">&lt;/&gt;</span><span>Backend Notes<small>Task 1 · blog post</small></span></a>
+    <nav class="wb-nav" aria-label="Blog"><a href="index.html">Home</a><a href="#post">Post</a><a href="#contact">Contact</a></nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<div class="wb-main layout">
+  <main>
+    <article id="post" class="wb-card">
+      <p class="wb-kicker">Article</p>
+      <h2>What happens when you open a website?</h2>
+      <p class="wb-muted wb-small">Posted on <time datetime="2026-11-24">24 November 2026</time></p>
+      <section><h3>1. The request</h3><p>The browser sends an HTTP request to the server.</p></section>
+      <section><h3>2. The response</h3><p>The server processes it and returns HTML or JSON.</p></section>
+    </article>
+  </main>
+  <aside class="wb-card flat">
+    <h3>Related topics</h3>
+    <ul><li>HTTP status codes</li><li>REST APIs</li><li>Databases</li></ul>
+  </aside>
+</div>
+<footer id="contact" class="wb-foot"><div class="wb-foot-in"><address>Contact: <a href="https://github.com/Devanshpurohit17">GitHub profile</a></address><a href="index.html">Back to Experiment 1</a></div></footer>
+</body>
+</html>

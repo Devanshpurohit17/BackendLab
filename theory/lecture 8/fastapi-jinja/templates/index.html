@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FastAPI and Jinja2</title>
+  <link rel="stylesheet" href="/static/workbench.css">
+  <script src="/static/workbench.js"></script>
+</head>
+<body class="wb">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="/"><span class="wb-logo">py</span><span>FastAPI + Jinja2<small>Lecture 8 · server-side rendering</small></span></a>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-auth">
+  <div class="wb-card wb-in" style="text-align:center;max-width:460px">
+    <img src="/static/images/server.svg" alt="Server icon" width="96" height="96" style="display:block;margin:0 auto 12px">
+    <p class="wb-kicker">Rendered by Jinja2 on every request</p>
+    <h1>Current date and time</h1>
+    <p class="wb-mono" style="font-size:1.25rem;font-weight:700;color:var(--acc)">{{ now }}</p>
+    <p class="wb-muted wb-small">Reload the page and the time changes, because the server renders the template again.</p>
+  </div>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>FastAPI · Jinja2Templates · StaticFiles</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<%- include("partials/top", { title: "Experiment 12", active: "home" }) %>
+<main class="wb-main">
+  <div class="wb-head">
+    <p class="wb-kicker">Lab · Experiment 12</p>
+    <h1>Node, Express and EJS</h1>
+    <p class="wb-lead">An Express server with plain responses, a calculator API, student routes, an EJS timetable and a registration form.</p>
+  </div>
+  <div class="wb-split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+    <section class="wb-card">
+      <h2>Routes</h2>
+      <ul class="wb-routes">
+        <li><span class="wb-method get">GET</span><a href="/text">/text</a><span class="desc">Plain text</span></li>
+        <li><span class="wb-method get">GET</span><a href="/html">/html</a><span class="desc">HTML</span></li>
+        <li><span class="wb-method get">GET</span><a href="/json">/json</a><span class="desc">JSON</span></li>
+        <li><span class="wb-method get">GET</span><a href="/calculate?op=power&a=2&b=5">/calculate</a><span class="desc">Calculator</span></li>
+        <li><span class="wb-method get">GET</span><a href="/students">/students</a><span class="desc">All students</span></li>
+        <li><span class="wb-method get">GET</span><a href="/students/1">/students/1</a><span class="desc">One student</span></li>
+        <li><span class="wb-method post">POST</span><span class="wb-mono">/students/add</span><span class="desc">Add a student</span></li>
+        <li><span class="wb-method get">GET</span><a href="/timetable">/timetable</a><span class="desc">EJS table</span></li>
+        <li><span class="wb-method get">GET</span><a href="/register">/register</a><span class="desc">EJS form</span></li>
+      </ul>
+    </section>
+    <div class="wb-stack">
+      <form class="wb-card" action="/calculate" method="GET">
+        <div class="wb-card-head"><h2>Try the calculator</h2><span class="wb-method get">GET</span></div>
+        <div class="wb-form-grid">
+          <label class="wb-field"><span>Operation</span>
+            <select name="op">
+              <option value="add">add</option><option value="subtract">subtract</option><option value="multiply">multiply</option>
+              <option value="divide">divide</option><option value="modulus">modulus</option><option value="power" selected>power</option>
+            </select>
+          </label>
+          <label class="wb-field"><span>a</span><input name="a" type="number" step="any" value="2" required></label>
+          <label class="wb-field"><span>b</span><input name="b" type="number" step="any" value="5" required></label>
+        </div>
+        <button class="primary">Calculate</button>
+        <p class="wb-muted wb-small" style="margin-top:10px">The answer comes back as JSON from <code>/calculate</code>.</p>
+      </form>
+      <form class="wb-card" action="/students/add" method="POST">
+        <div class="wb-card-head"><h2>Add a student</h2><span class="wb-method post">POST</span></div>
+        <div class="wb-form-grid">
+          <label class="wb-field"><span>Name</span><input name="name" required></label>
+          <label class="wb-field"><span>Course</span><input name="course" required></label>
+        </div>
+        <button class="primary">Add</button>
+        <p class="wb-muted wb-small" style="margin-top:10px">Returns the new student as JSON. Then open <a href="/students">/students</a>.</p>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include("partials/foot") %>

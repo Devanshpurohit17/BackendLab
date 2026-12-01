@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 1 - Notes App</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="wb notes">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">N</span><span>Notes<small>Assignment 1 · saved in your browser</small></span></a>
+    <button id="theme" class="ghost sm" type="button" style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Dark / Light</button>
+  </div>
+</header>
+<main class="wb-main notes-layout">
+  <aside class="notes-side">
+    <form id="form" class="wb-card">
+      <h2 class="notes-title">New note</h2>
+      <textarea id="text" rows="5" placeholder="Write a note" aria-label="Note" required></textarea>
+      <div class="wb-row notes-form-actions">
+        <button id="save" class="primary">Add note</button>
+        <button type="button" id="cancel" class="ghost" hidden>Cancel</button>
+      </div>
+    </form>
+    <div class="wb-card flat notes-tools">
+      <label class="wb-field"><span>Search</span><input id="search" placeholder="Search notes" aria-label="Search"></label>
+      <div class="notes-count"><b id="countAll">0</b> notes · <b id="countDone">0</b> done</div>
+      <button id="export" type="button" class="notes-export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Export JSON</button>
+    </div>
+  </aside>
+  <section class="notes-board" aria-label="Notes">
+    <ul id="list"></ul>
+    <p class="wb-empty" id="empty">No notes to show. Write one on the left.</p>
+  </section>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>Notes are stored in localStorage</span></div></footer>
+<script src="app.js"></script>
+<script>
+  // Display only: counts and empty state. app.js is unchanged.
+  (function () {
+    const list = document.getElementById("list");
+    const update = () => {
+      let notes = [];
+      try { notes = JSON.parse(localStorage.getItem("notes")) || []; } catch (e) { notes = []; }
+      document.getElementById("countAll").textContent = notes.length;
+      document.getElementById("countDone").textContent = notes.filter((n) => n.completed).length;
+      document.getElementById("empty").hidden = list.children.length > 0;
+    };
+    new MutationObserver(update).observe(list, { childList: true });
+    update();
+  })();
+</script>
+</body>
+</html>

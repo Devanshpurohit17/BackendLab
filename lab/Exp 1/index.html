@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exp 1 - HTML5 Elements</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="workbench.js"></script>
+</head>
+<body class="wb exp1">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">&lt;/&gt;</span><span>Experiment 1<small>HTML5 elements</small></span></a>
+    <nav class="wb-nav" aria-label="Tasks">
+      <a href="index.html" aria-current="page">Elements</a>
+      <a href="task1-blog.html">Task 1</a><a href="task2-registration.html">Task 2</a>
+      <a href="task3-comparison.html">Task 3</a><a href="task4-gallery.html">Task 4</a>
+      <a href="task5-interactive.html">Task 5</a>
+    </nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main">
+  <div class="wb-head">
+    <p class="wb-kicker">Lab · Experiment 1</p>
+    <h1>HTML5 elements</h1>
+    <p class="wb-lead">One page that uses every common HTML5 element: text, lists, tables, forms, graphics and embedded content. The five practice tasks are in the menu above.</p>
+  </div>
+
+  <div class="exp1-grid">
+    <section class="wb-card">
+      <div class="wb-card-head"><h2>Text elements</h2><span class="wb-badge">inline + block</span></div>
+      <p><strong>strong</strong>, <em>em</em>, <b>b</b>, <i>i</i>, <u>u</u>, <s>s</s>, <mark>mark</mark>,
+         <small>small</small>, <del>del</del> <ins>ins</ins>, H<sub>2</sub>O, x<sup>2</sup>,
+         <code>code</code>, <kbd>Ctrl</kbd> + <kbd>S</kbd>, <samp>output</samp>, <var>n</var>,
+         <q>inline quote</q>, <cite>cite</cite>, <dfn>dfn</dfn>,
+         <abbr title="Application Programming Interface">API</abbr>,
+         <time datetime="2026-11-24">24 November 2026</time>, <data value="13">thirteen</data>.</p>
+      <blockquote>A backend receives requests and sends responses.</blockquote>
+      <pre class="wb-code">GET /students HTTP/1.1
+Host: localhost:3000</pre>
+      <p>A long word can break<wbr>here.<br>This is on a new line.</p>
+      <p><bdo dir="rtl">right to left</bdo> | <ruby>API<rt>ay-pee-eye</rt></ruby></p>
+      <hr>
+    </section>
+
+    <section class="wb-card">
+      <div class="wb-card-head"><h2>Lists</h2><span class="wb-badge">ul · ol · dl</span></div>
+      <ul><li>Node.js</li><li>Django</li></ul>
+      <ol><li>Request</li><li>Process</li><li>Response</li></ol>
+      <dl><dt>Server</dt><dd>Answers requests</dd><dt>Client</dt><dd>Sends requests</dd></dl>
+    </section>
+
+    <section class="wb-card">
+      <div class="wb-card-head"><h2>Table</h2><span class="wb-badge">caption · colgroup · tfoot</span></div>
+      <div class="wb-table-wrap">
+        <table class="wb-table">
+          <caption>HTTP methods</caption>
+          <colgroup><col style="width:30%"><col></colgroup>
+          <thead><tr><th scope="col">Method</th><th scope="col">Purpose</th></tr></thead>
+          <tbody><tr><td><span class="wb-method get">GET</span></td><td>Read</td></tr><tr><td><span class="wb-method post">POST</span></td><td>Create</td></tr></tbody>
+          <tfoot><tr><td colspan="2">Two of the common methods</td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="wb-card">
+      <div class="wb-card-head"><h2>Graphics and embedded content</h2><span class="wb-badge">svg · canvas · iframe</span></div>
+      <div class="wb-row exp1-media">
+        <svg width="120" height="60" role="img" aria-label="Blue rectangle"><rect width="120" height="60" rx="8" fill="steelblue"/></svg>
+        <canvas id="canvas" width="120" height="60"></canvas>
+        <iframe title="Embedded page" srcdoc="<p style='font-family:sans-serif;margin:8px'>Inside an iframe</p>" width="200" height="60"></iframe>
+      </div>
+      <p class="wb-row exp1-meters"><label>Meter <meter value="0.7">70%</meter></label> <label>Progress <progress value="40" max="100"></progress></label></p>
+    </section>
+
+    <section class="wb-card exp1-wide">
+      <div class="wb-card-head"><h2>Form inputs</h2><span class="wb-badge">input types</span></div>
+      <form>
+        <fieldset>
+          <legend>Input types</legend>
+          <div class="wb-form-grid">
+            <label class="wb-field"><span>Text</span><input type="text"></label>
+            <label class="wb-field"><span>Email</span><input type="email"></label>
+            <label class="wb-field"><span>Number</span><input type="number" min="1" max="10"></label>
+            <label class="wb-field"><span>Date</span><input type="date"></label>
+            <label class="wb-field"><span>Colour</span><input type="color"></label>
+            <label class="wb-field"><span>URL</span><input type="url"></label>
+            <label class="wb-field"><span>Course</span><select><optgroup label="Backend"><option>Node.js</option><option>Django</option></optgroup></select></label>
+            <label class="wb-field"><span>Message</span><textarea rows="2"></textarea></label>
+          </div>
+          <p><button type="reset" class="ghost">Reset</button></p>
+        </fieldset>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><address>Devansh Purohit, SAP ID 590017030</address><span>CSFS3008P Backend Development</span></div></footer>
+<noscript>JavaScript is disabled.</noscript>
+<script>
+  const ctx = document.getElementById("canvas").getContext("2d");
+  ctx.fillStyle = "tomato";
+  ctx.arc(60, 30, 25, 0, Math.PI * 2);
+  ctx.fill();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<%# The server passes only the text, so the style is chosen from the wording. %>
+<% const ok = /successfully|Welcome back/.test(text); %>
+<%- include("partials/top", { title: "Message", active: "" }) %>
+<main class="wb-auth">
+  <div class="wb-card wb-in" style="text-align:center">
+    <div class="wb-auth-icon" style="margin:0 auto 14px;<%= ok ? '' : 'background:var(--bad-soft);color:var(--bad)' %>">
+      <% if (ok) { %><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+      <% } else { %><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg><% } %>
+    </div>
+    <h2><%= text %></h2>
+    <a class="wb-btn primary" href="/">Back to home</a>
+  </div>
+</main>
+<%- include("partials/foot") %>

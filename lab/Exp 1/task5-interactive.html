@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 5 - Interactive Elements</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="workbench.js"></script>
+</head>
+<body class="wb exp1">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">&lt;/&gt;</span><span>Experiment 1<small>Task 5 · interactive elements</small></span></a>
+    <nav class="wb-nav" aria-label="Tasks">
+      <a href="index.html">Elements</a><a href="task1-blog.html">Task 1</a><a href="task2-registration.html">Task 2</a>
+      <a href="task3-comparison.html">Task 3</a><a href="task4-gallery.html">Task 4</a><a href="task5-interactive.html" aria-current="page">Task 5</a>
+    </nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main narrow">
+  <div class="wb-head">
+    <p class="wb-kicker">Task 5</p>
+    <h1>Interactive Elements</h1>
+    <p class="wb-lead">Native HTML5 widgets that work without any library: details, datalist, dialog, range and output.</p>
+  </div>
+  <section class="wb-card">
+    <h2>FAQ</h2>
+    <details open><summary>What is HTML?</summary><p>The language that gives a page its structure.</p></details>
+    <details><summary>What is a tag?</summary><p>A keyword such as &lt;p&gt; that marks content.</p></details>
+  </section>
+  <section class="wb-card" style="margin-top:18px">
+    <h2>Controls</h2>
+    <label class="wb-field"><span>Search technology</span><input list="tech"></label>
+    <datalist id="tech"><option value="Node.js"><option value="Express"><option value="Django"><option value="MongoDB"></datalist>
+    <p><button id="open" class="primary" type="button">Open dialog</button></p>
+    <dialog id="dialog"><p>This is a modal dialog.</p><form method="dialog"><button class="primary">Close</button></form></dialog>
+    <label class="wb-field"><span>Volume</span></label>
+    <p class="wb-row"><input type="range" id="range" min="0" max="100" value="50" aria-label="Volume" style="flex:1"> <output id="out" for="range">50</output></p>
+  </section>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Experiment 1 · Task 5</span><a href="index.html">Back to Experiment 1</a></div></footer>
+<script>
+  document.getElementById("open").onclick = () => document.getElementById("dialog").showModal();
+  document.getElementById("range").oninput = (e) => document.getElementById("out").value = e.target.value;
+</script>
+</body>
+</html>

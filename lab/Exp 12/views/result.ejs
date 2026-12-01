@@ -1,0 +1,20 @@
+<%- include("partials/top", { title: "Result", active: "register" }) %>
+<main class="wb-main narrow">
+  <section class="wb-card">
+    <div class="wb-auth-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+    <h1>Registration Successful</h1>
+    <dl class="exp12-dl">
+      <dt>Name</dt><dd><%= name %></dd>
+      <dt>Email</dt><dd><%= email %></dd>
+      <dt>Course</dt><dd><%= course %></dd>
+      <dt>Semester</dt><dd><%= semester %></dd>
+    </dl>
+    <a class="wb-btn primary" href="/register">Register another</a>
+  </section>
+</main>
+<style>
+  body.exp12 .exp12-dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 0 0 20px; }
+  body.exp12 .exp12-dl dt { color: var(--faint); font: 600 .8rem var(--mono); text-transform: uppercase; letter-spacing: .05em; padding-top: 3px; }
+  body.exp12 .exp12-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+</style>
+<%- include("partials/foot") %>

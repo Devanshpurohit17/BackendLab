@@ -1,0 +1,17 @@
+{% extends "todo/base.html" %}
+{% block title %}Add Task{% endblock %}
+{% block extra_css %}<style>#title { width: 100%; box-sizing: border-box; }</style>{% endblock %}
+{% block content %}
+<div class="wb-head">
+  <p class="wb-kicker">New task</p>
+  <h1>Add a New Task</h1>
+</div>
+{% if error %}<p class="error wb-alert" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="wb-card">
+  {% csrf_token %}
+  <label for="title" class="wb-label">Title</label>
+  <input id="title" name="title" maxlength="200" required>
+  <p class="tracker-count"><small id="count">0 / 200</small></p>
+  <div class="wb-row"><button class="primary">Add</button><a class="wb-btn ghost" href="{% url 'task_list' %}">Cancel</a></div>
+</form>
+{% endblock %}

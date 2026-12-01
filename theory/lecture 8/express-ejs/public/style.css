@@ -1,0 +1,4 @@
+/* Lecture 8: the even/odd classes show that EJS output can use a static stylesheet.
+   The shared look comes from workbench.css. */
+body.l8 .wb-table tbody tr.even { background: var(--acc-soft); }
+body.l8 .wb-table tbody tr.odd { background: var(--panel); }

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 7 - ES6 and DOM</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="workbench.js"></script>
+</head>
+<body class="wb exp7">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">ES6</span><span>Experiment 7<small>ES6 and DOM</small></span></a>
+    <nav class="wb-nav" aria-label="Sections"><a href="#es6-panel">ES6 output</a><a href="#dom-panel">DOM playground</a></nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main">
+  <div class="wb-head">
+    <p class="wb-kicker">Lab · Experiment 7</p>
+    <h1>ES6 and DOM</h1>
+    <p class="wb-lead">On the left, the output of the ES6 module. On the right, buttons that change the page through the DOM.</p>
+  </div>
+  <div class="exp7-layout">
+    <section id="es6-panel">
+      <h2>ES6 output</h2>
+      <div class="wb-console">
+        <div class="wb-console-bar"><i></i><i></i><i></i>es6.js</div>
+        <pre id="es6">Loading...</pre>
+      </div>
+    </section>
+    <section id="dom-panel" class="wb-card">
+      <h2>DOM manipulation</h2>
+      <div id="box">This box will change</div>
+      <div class="exp7-buttons">
+        <button id="text" type="button">Change text</button>
+        <button id="color" type="button">Toggle class</button>
+        <button id="attr" type="button">Set attribute</button>
+        <button id="add" type="button" class="primary">Add item</button>
+        <button id="remove" type="button" class="danger">Remove item</button>
+        <button id="traverse" type="button">Traverse</button>
+      </div>
+      <p class="wb-label">List <code>#items</code></p>
+      <ul id="items"></ul>
+    </section>
+  </div>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>CSFS3008P Backend Development</span></div></footer>
+<script type="module" src="es6.js"></script>
+<script src="dom.js"></script>
+</body>
+</html>

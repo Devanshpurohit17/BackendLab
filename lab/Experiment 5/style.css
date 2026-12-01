@@ -1,0 +1,7 @@
+/* Experiment 5: page-specific styles. The shared look comes from workbench.css. */
+body.exp5 .exp5-layout { display: grid; gap: 20px; grid-template-columns: 280px minmax(0, 1fr); align-items: start; }
+body.exp5 .exp5-files { list-style: none; counter-reset: f; padding: 0; margin: 0 0 14px; }
+body.exp5 .exp5-files li { counter-increment: f; padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+body.exp5 .exp5-files li span { color: var(--mute); font-size: .88rem; }
+body.exp5 .wb-console pre { max-height: 70vh; min-height: 320px; }
+@media (max-width: 820px) { body.exp5 .exp5-layout { grid-template-columns: 1fr; } }

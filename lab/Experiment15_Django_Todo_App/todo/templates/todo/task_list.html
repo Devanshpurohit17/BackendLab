@@ -1,0 +1,33 @@
+{% extends "todo/base.html" %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<div class="wb-head wb-row">
+  <div>
+    <p class="wb-kicker">Lab · Experiment 15</p>
+    <h1>Tasks</h1>
+  </div>
+  <span class="wb-spacer"></span>
+  <a class="wb-btn primary" href="{% url 'add_task' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add task</a>
+</div>
+<div class="wb-stats" data-stats>
+  <div class="wb-stat"><b data-stat="total">{{ tasks|length }}</b><span>Total</span></div>
+  <div class="wb-stat"><b data-stat="open">-</b><span>Open</span></div>
+  <div class="wb-stat acc"><b data-stat="done">-</b><span>Completed</span></div>
+</div>
+<ul class="tasks wb-list">
+  {% for task in tasks %}
+  <li>
+    <span class="wb-dot {% if task.completed %}ok{% endif %}" aria-hidden="true"></span>
+    <span class="grow {% if task.completed %}done{% endif %}">{{ task.title }}</span>
+    <form action="{% url 'toggle_task' task.id %}" method="post">
+      {% csrf_token %}<button class="sm">{% if task.completed %}Undo{% else %}Complete{% endif %}</button>
+    </form>
+    <form action="{% url 'delete_task' task.id %}" method="post" class="delete">
+      {% csrf_token %}<button class="danger sm">Delete</button>
+    </form>
+  </li>
+  {% empty %}
+  <li class="tracker-empty">No tasks yet. Add your first task.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

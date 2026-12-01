@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students</title>
+  <link rel="stylesheet" href="/workbench.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/workbench.js"></script>
+</head>
+<body class="wb l8">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="/"><span class="wb-logo">L8</span><span>Server-side rendering<small>Lecture 8 · Express + EJS</small></span></a>
+    <nav class="wb-nav" aria-label="Main"><a href="/" aria-current="page">Students</a><a href="/about">About</a></nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main narrow">
+  <div class="wb-head">
+    <p class="wb-kicker">EJS loop + static CSS</p>
+    <h1>Students</h1>
+    <p class="wb-lead">The server builds this table from an array. Row colours come from the <code>even</code> and <code>odd</code> classes in <code>public/style.css</code>.</p>
+  </div>
+  <div class="wb-table-wrap">
+    <table class="wb-table">
+      <thead><tr><th>ID</th><th>Name</th><th>Branch</th></tr></thead>
+      <tbody>
+      <% students.forEach((s, i) => { %>
+        <tr class="<%= i % 2 === 0 ? 'even' : 'odd' %>"><td class="wb-mono"><%= s.id %></td><td><b><%= s.name %></b></td><td><span class="wb-badge info"><%= s.branch %></span></td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:18px"><a href="/about">About</a></p>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>Express + EJS</span></div></footer>
+</body>
+</html>

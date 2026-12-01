@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="<%= theme %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session To-Do</title>
+  <%- include("partials/workbench") %>
+  <%# The theme comes from the server's cookie, so it wins over any saved browser preference. %>
+  <script>document.documentElement.setAttribute("data-theme", "<%= theme %>");</script>
+</head>
+<body class="wb <%= theme %>">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="/"><span class="wb-logo">to</span><span>Session To-Do<small>Experiment 12B · exercise 2</small></span></a>
+    <form action="/theme" method="POST" style="margin-left:auto"><button class="ghost sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Change theme</button></form>
+  </div>
+</header>
+<main class="wb-main narrow">
+  <div class="wb-head">
+    <h1>Session To-Do List</h1>
+    <p class="wb-lead">Your items live in this browser's session. The theme is saved in a cookie for 7 days.</p>
+  </div>
+  <div class="wb-stats">
+    <div class="wb-stat acc"><b><%= todos.length %></b><span>Items in session</span></div>
+    <div class="wb-stat"><b><%= theme %></b><span>Theme cookie</span></div>
+  </div>
+  <form action="/add" method="POST" class="wb-inline-form" style="margin-bottom:14px">
+    <input name="todoItem" aria-label="Item" placeholder="What needs doing?" required>
+    <button class="primary">Add</button>
+  </form>
+  <% if (todos.length === 0) { %>
+    <p class="wb-empty">Nothing here yet. Add your first item above.</p>
+  <% } else { %>
+  <ul class="wb-list">
+    <% todos.forEach((item, index) => { %>
+      <li><span class="wb-dot"></span><span class="grow"><%= item %></span>
+        <form action="/delete/<%= index %>" method="POST"><button class="danger sm">Delete</button></form>
+      </li>
+    <% }) %>
+  </ul>
+  <% } %>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>express-session + cookie-parser</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Note</title>
+  <link rel="stylesheet" href="/workbench.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/workbench.js"></script>
+</head>
+<body class="wb mynotes">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="/notes"><span class="wb-logo">N</span><span>My Notes<small>Lab Exam 01 A · MongoDB</small></span></a>
+    <div class="wb-row" style="margin-left:auto">
+      <a class="wb-btn ghost sm" href="/notes">All notes</a>
+      <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+    </div>
+  </div>
+</header>
+<main class="wb-main narrow">
+  <div class="wb-head">
+    <p class="wb-kicker">New note</p>
+    <h1>Add Note</h1>
+  </div>
+  <% if (error) { %><p class="wb-alert error error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><%= error %></p><% } %>
+  <form action="/notes" method="POST" class="wb-card">
+    <label class="wb-field"><span>Title</span><input name="title" value="<%= note.title || '' %>" required></label>
+    <label class="wb-field"><span>Content</span><textarea name="content" rows="6" required><%= note.content || '' %></textarea></label>
+    <label class="wb-field"><span>Category</span><input name="category" value="<%= note.category || '' %>" placeholder="General"></label>
+    <div class="wb-row"><button class="primary">Save</button><a class="wb-btn ghost" href="/notes">Back</a></div>
+  </form>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>Express + EJS + MongoDB driver</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/* Task Tracker: page-specific styles. The shared look comes from workbench.css. */
+body.tracker .tracker-logo { width: 32px; height: 32px; border-radius: 8px; }
+body.tracker .wb-brand strong { display: block; line-height: 1.1; }
+body.tracker .tasks .tracker-empty { justify-content: center; color: var(--faint); padding: 32px 16px; }
+body.tracker .tracker-count { text-align: right; color: var(--faint); font-family: var(--mono); margin: 6px 0 14px; }
+body.tracker .error { background: var(--bad-soft); color: var(--bad); }
+@media (max-width: 560px) {
+  body.tracker .tasks li form { flex: 0 0 auto; }
+}

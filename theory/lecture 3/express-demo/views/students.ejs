@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students</title>
+  <%- include("partials/workbench") %>
+</head>
+<body class="wb">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="/page"><span class="wb-logo">L3</span><span>Student Portal<small>Lecture 3 · Express demo</small></span></a>
+    <nav class="wb-nav" aria-label="Routes">
+      <a href="/page" aria-current="page">Page</a><a href="/students">JSON</a><a href="/html">HTML</a>
+    </nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main narrow">
+  <div class="wb-head">
+    <p class="wb-kicker">Rendered with EJS at /page</p>
+    <h1>Students</h1>
+  </div>
+  <ul class="wb-list"><% students.forEach((s) => { %><li><span class="wb-badge"><%= s.id %></span><span class="grow"><b><%= s.name %></b></span><span class="wb-badge info"><%= s.branch %></span></li><% }) %></ul>
+  <section class="wb-card flat" style="margin-top:20px">
+    <h2>Other routes</h2>
+    <ul class="wb-routes">
+      <li><span class="wb-method get">GET</span><a href="/">/</a><span class="desc">Welcome text</span></li>
+      <li><span class="wb-method get">GET</span><a href="/students">/students</a><span class="desc">All students as JSON</span></li>
+      <li><span class="wb-method get">GET</span><a href="/students/1">/students/1</a><span class="desc">One student</span></li>
+      <li><span class="wb-method get">GET</span><a href="/students/branch/cse">/students/branch/cse</a><span class="desc">Filter by branch</span></li>
+    </ul>
+  </section>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>Express + EJS</span></div></footer>
+</body>
+</html>

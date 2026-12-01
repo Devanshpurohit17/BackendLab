@@ -1,0 +1,19 @@
+<%- include("partials/top", { title: "Register", active: "register" }) %>
+<main class="wb-main narrow">
+  <div class="wb-head">
+    <p class="wb-kicker">Task 5 · form handling</p>
+    <h1>Student Registration</h1>
+    <p class="wb-lead">The form posts to <code>/register</code>. The server checks every field and renders the result page.</p>
+  </div>
+  <% if (error) { %><p class="wb-alert error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><%= error %></p><% } %>
+  <form action="/register" method="POST" class="wb-card">
+    <div class="wb-form-grid">
+      <label class="wb-field"><span>Name</span><input name="name" required></label>
+      <label class="wb-field"><span>Email</span><input type="email" name="email" required></label>
+      <label class="wb-field"><span>Course</span><input name="course" required></label>
+      <label class="wb-field"><span>Semester</span><input type="number" name="semester" min="1" max="8" required></label>
+    </div>
+    <button class="primary">Submit</button>
+  </form>
+</main>
+<%- include("partials/foot") %>

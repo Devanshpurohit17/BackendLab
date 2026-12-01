@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3 - Comparison Table</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="workbench.js"></script>
+</head>
+<body class="wb exp1">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">&lt;/&gt;</span><span>Experiment 1<small>Task 3 · comparison table</small></span></a>
+    <nav class="wb-nav" aria-label="Tasks">
+      <a href="index.html">Elements</a><a href="task1-blog.html">Task 1</a><a href="task2-registration.html">Task 2</a>
+      <a href="task3-comparison.html" aria-current="page">Task 3</a><a href="task4-gallery.html">Task 4</a><a href="task5-interactive.html">Task 5</a>
+    </nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main">
+  <div class="wb-head">
+    <p class="wb-kicker">Task 3</p>
+    <h1>Backend Frameworks</h1>
+    <p class="wb-lead">A comparison table with a caption, header, body and footer. On a phone, scroll it sideways.</p>
+  </div>
+  <div class="wb-table-wrap">
+    <table class="wb-table">
+      <caption>Comparison of backend frameworks</caption>
+      <thead><tr><th>Framework</th><th>Language</th><th>Learning curve</th><th>Community</th><th>Use cases</th></tr></thead>
+      <tbody>
+        <tr><td><b>Express</b></td><td>JavaScript</td><td><span class="wb-badge ok">Easy</span></td><td>Very large</td><td>REST APIs</td></tr>
+        <tr><td><b>Django</b></td><td>Python</td><td><span class="wb-badge warn">Moderate</span></td><td>Large</td><td>Full websites with admin</td></tr>
+        <tr><td><b>FastAPI</b></td><td>Python</td><td><span class="wb-badge ok">Easy</span></td><td>Growing</td><td>Typed APIs</td></tr>
+        <tr><td><b>Spring Boot</b></td><td>Java</td><td><span class="wb-badge bad">Steep</span></td><td>Large</td><td>Enterprise systems</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">Ratings are general opinions, not measurements.</td></tr></tfoot>
+    </table>
+  </div>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Experiment 1 · Task 3</span><a href="index.html">Back to Experiment 1</a></div></footer>
+</body>
+</html>

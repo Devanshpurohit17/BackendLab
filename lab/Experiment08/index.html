@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 8 - Events</title>
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="workbench.js"></script>
+</head>
+<body class="wb exp8">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="index.html"><span class="wb-logo">ev</span><span>Experiment 8<small>event handling</small></span></a>
+    <nav class="wb-nav" aria-label="Sections"><a href="#tasks">Tasks</a><a href="#events">Event demos</a></nav>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-main">
+  <div class="wb-head">
+    <p class="wb-kicker">Lab · Experiment 8</p>
+    <h1>Task dashboard</h1>
+    <p class="wb-lead">A to-do list built with submit events and event delegation. Click a task to mark it done.</p>
+  </div>
+  <div class="exp8-layout">
+    <section id="tasks">
+      <div class="wb-stats">
+        <div class="wb-stat"><b id="statTotal">0</b><span>Total</span></div>
+        <div class="wb-stat"><b id="statOpen">0</b><span>Open</span></div>
+        <div class="wb-stat acc"><b id="statDone">0</b><span>Done</span></div>
+      </div>
+      <form id="form" class="wb-inline-form">
+        <input id="taskInput" placeholder="Enter a task" aria-label="Task" required>
+        <button class="primary">Add</button>
+      </form>
+      <ul id="taskList" class="wb-list"></ul>
+      <p class="wb-empty" id="empty">No tasks yet. Add your first task above.</p>
+    </section>
+    <section id="events" class="wb-card">
+      <h2>Event demos</h2>
+      <p class="wb-muted wb-small">Click the inner button to see bubbling. Tick the box to stop it at the button.</p>
+      <div id="outer"><span class="wb-label">Outer box</span> <button id="inner" type="button">Inner button</button>
+        <label class="wb-check"><input type="checkbox" id="stop"> stopPropagation</label></div>
+      <label class="wb-field"><span>Type here (keydown)</span><input id="keys" aria-label="Key demo"></label>
+      <div class="wb-console">
+        <div class="wb-console-bar"><i></i><i></i><i></i>event log</div>
+        <pre id="log"></pre>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>CSFS3008P Backend Development</span></div></footer>
+<script src="app.js"></script>
+<script>
+  // Display only: count the rows app.js renders. app.js itself is unchanged.
+  (function () {
+    const list = document.getElementById("taskList");
+    const update = () => {
+      const total = list.children.length;
+      const done = list.querySelectorAll(".done").length;
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statDone").textContent = done;
+      document.getElementById("statOpen").textContent = total - done;
+      document.getElementById("empty").hidden = total > 0;
+      list.hidden = total === 0;
+    };
+    new MutationObserver(update).observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    update();
+  })();
+</script>
+</body>
+</html>

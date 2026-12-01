@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <%- include("partials/workbench") %>
+</head>
+<body class="wb">
+<header class="wb-top">
+  <div class="wb-top-in">
+    <a class="wb-brand" href="/"><span class="wb-logo">id</span><span>Experiment 12B<small>sessions login</small></span></a>
+    <button class="ghost sm wb-theme" type="button" data-wb-theme style="margin-left:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Theme</button>
+  </div>
+</header>
+<main class="wb-auth">
+  <div class="wb-card wb-in">
+    <div class="wb-auth-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <nav class="wb-tabs" aria-label="Account">
+      <a href="/login" <%- title === "Login" ? 'aria-current="page"' : "" %>>Login</a>
+      <a href="/register" <%- title === "Register" ? 'aria-current="page"' : "" %>>Register</a>
+    </nav>
+    <h1><%= title %></h1>
+    <p class="wb-muted wb-small"><%= title === "Login" ? "Sign in to open your dashboard. Your session is kept in a cookie." : "Create an account. The password is stored as a bcrypt hash." %></p>
+    <% if (error) { %><p class="wb-alert error" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><%= error %></p><% } %>
+    <form action="<%= action %>" method="POST">
+      <label class="wb-field"><span>Username</span><input name="username" autocomplete="username" required></label>
+      <label class="wb-field"><span>Password</span><input type="password" name="password" autocomplete="<%= title === 'Login' ? 'current-password' : 'new-password' %>" required></label>
+      <button class="primary" style="width:100%"><%= title %></button>
+    </form>
+  </div>
+</main>
+<footer class="wb-foot"><div class="wb-foot-in"><span>Devansh Purohit, SAP ID 590017030</span><span>Users are kept in memory until the server restarts</span></div></footer>
+</body>
+</html>

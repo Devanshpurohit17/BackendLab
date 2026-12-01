@@ -1,0 +1,31 @@
+<%- include("partials/top", { title: "Users", active: "users" }) %>
+<main class="wb-main">
+  <div class="wb-head wb-row">
+    <div>
+      <p class="wb-kicker">MongoDB · users collection</p>
+      <h2 style="font-size:clamp(1.5rem,3.5vw,2rem)">Registered Users</h2>
+    </div>
+    <span class="wb-spacer"></span>
+    <span class="wb-badge ok"><%= users.length %> <%= users.length === 1 ? "user" : "users" %></span>
+  </div>
+  <% if (users.length === 0) { %>
+    <p class="wb-empty">No users registered yet.</p>
+  <% } else { %>
+  <div class="wb-table-wrap">
+    <table class="wb-table">
+      <thead><tr><th>User</th><th>Email</th><th>Joined</th></tr></thead>
+      <tbody>
+      <% users.forEach((user) => { %>
+        <tr>
+          <td><span class="exp13-avatar" aria-hidden="true"><%= user.username.slice(0, 1) %></span><b><%= user.username %></b></td>
+          <td><%= user.email %></td>
+          <td class="wb-mono"><%= user.createdAt.toDateString() %></td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+  <p style="margin-top:18px"><a href="/">Back to home</a></p>
+</main>
+<%- include("partials/foot") %>
