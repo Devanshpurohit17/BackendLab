@@ -18,7 +18,7 @@
       c.hidden = !ok;
       if (ok) shown++;
     });
-    document.querySelectorAll(".site-dir").forEach((d) => { d.hidden = !d.querySelector(".site-card:not([hidden])"); });
+    document.querySelectorAll(".site-dir[data-dir]").forEach((d) => { d.hidden = !d.querySelector(".site-card:not([hidden])"); });
     document.getElementById("empty").hidden = shown > 0;
     document.getElementById("count").textContent = shown + " of " + cards.length + " shown";
   }

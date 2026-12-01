@@ -33,7 +33,34 @@
 <div class="site-cols"><section class="site-block"><h2>How to run</h2><pre class="wb-code">docker build -t student-api-fastapi:1.0 fastapi-app
 docker run -d --name student-fastapi -p 8000:8000 student-api-fastapi:1.0
 docker build -t student-api-express:1.0 express-app
-docker run -d --name student-express -p 3000:3000 student-api-express:1.0</pre><h2 style="margin-top:22px">Files</h2><ul class="site-files"><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/express-app/.dockerignore">express-app/.dockerignore</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/express-app/Dockerfile">express-app/Dockerfile</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/express-app/package.json">express-app/package.json</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/express-app/server.js">express-app/server.js</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/fastapi-app/.dockerignore">fastapi-app/.dockerignore</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/fastapi-app/Dockerfile">fastapi-app/Dockerfile</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/fastapi-app/main.py">fastapi-app/main.py</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/fastapi-app/requirements.txt">fastapi-app/requirements.txt</a></li></ul></section><section class="site-block"><h2>Output</h2><p class="wb-empty">The Docker output has not been recorded yet.</p></section></div>
+docker run -d --name student-express -p 3000:3000 student-api-express:1.0</pre><h2 style="margin-top:22px">Files</h2><ul class="site-files"><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/express-app/.dockerignore">express-app/.dockerignore</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/express-app/Dockerfile">express-app/Dockerfile</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/express-app/package.json">express-app/package.json</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/express-app/server.js">express-app/server.js</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/fastapi-app/.dockerignore">fastapi-app/.dockerignore</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/fastapi-app/Dockerfile">fastapi-app/Dockerfile</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/fastapi-app/main.py">fastapi-app/main.py</a></li><li><a href="https://github.com/Devanshpurohit17/BackendLab/blob/main/theory/Lecture_39_Docker_Practical/fastapi-app/requirements.txt">fastapi-app/requirements.txt</a></li></ul></section><section class="site-block"><h2>Output</h2><div class="wb-console"><div class="wb-console-bar"><i></i><i></i><i></i>recorded output</div><pre>$ docker build -t student-api-fastapi:1.0 fastapi-app
+sha256:c892d9d54edc4e1dda13ba7701c7e9f12c4bf86af48573105269c79f73b8fbe6
+
+$ docker run -d --name student-fastapi -p 8000:8000 student-api-fastapi:1.0
+25b2b741fa64
+
+$ docker build -t student-api-express:1.0 express-app
+sha256:b6aab435ba9228b713f488b67dc067ed6c758ecfd1aec266bb86513f37143be1
+
+$ docker run -d --name student-express -p 3000:3000 student-api-express:1.0
+a5e5f2f0ed06
+
+$ docker ps
+NAMES             IMAGE                     STATUS          PORTS
+student-express   student-api-express:1.0   Up 4 seconds    0.0.0.0:3000-&gt;3000/tcp, [::]:3000-&gt;3000/tcp
+student-fastapi   student-api-fastapi:1.0   Up 26 seconds   0.0.0.0:8000-&gt;8000/tcp, [::]:8000-&gt;8000/tcp
+
+$ curl http://localhost:8000/health
+{&quot;status&quot;:&quot;healthy&quot;}
+
+$ curl http://localhost:8000/students
+[{&quot;id&quot;:1,&quot;name&quot;:&quot;Aarav&quot;,&quot;course&quot;:&quot;Backend Development&quot;},{&quot;id&quot;:2,&quot;name&quot;:&quot;Diya&quot;,&quot;course&quot;:&quot;Backend Development&quot;}]
+
+$ curl http://localhost:3000/health
+{&quot;status&quot;:&quot;healthy&quot;}
+
+$ curl http://localhost:3000/students
+[{&quot;id&quot;:1,&quot;name&quot;:&quot;Aarav&quot;,&quot;course&quot;:&quot;Backend Development&quot;},{&quot;id&quot;:2,&quot;name&quot;:&quot;Diya&quot;,&quot;course&quot;:&quot;Backend Development&quot;}]</pre></div></section></div>
 <nav class="site-pager" aria-label="More items"><a class="wb-card link" href="theory-lecture-37-deployment-environments.html"><span class="wb-label">Previous</span>Lecture 37: Deployment environments</a><a class="wb-card link next" href="theory-docker-express-practical.html"><span class="wb-label">Next</span>Docker Express practical</a></nav>
 </main>
 <footer class="wb-foot"><div class="wb-foot-in"><p>Server programs cannot run on GitHub Pages, so their recorded test output is shown on each item page. The code and written answers in this repository were generated with the help of an AI tool, as disclosed under the course AI policy.</p><p>&copy; 2026 Devansh Purohit</p></div></footer>

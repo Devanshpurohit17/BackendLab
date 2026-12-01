@@ -40,6 +40,7 @@ Devansh Purohit, SAP ID 590017030
 | [Lecture 37: Deployment environments](<theory/Lecture_37_Deployment_Environments>) | Read settings and secrets from environment variables. |
 | [Lecture 39: Docker practical](<theory/Lecture_39_Docker_Practical>) | Containerize the same Student API in FastAPI and Express. |
 | [Docker Express practical](<theory/Docker_Express_Practical>) | Run an Express app using a Dockerfile and Docker Compose. |
+| [Docker basic commands](<theory/Docker_Basic_Commands>) | Run containers, map ports, use networks and volumes, then build, save, load and commit an nginx image. |
 
 ## Assignments
 
@@ -47,6 +48,10 @@ Devansh Purohit, SAP ID 590017030
 |---|---|
 | [Assignment 1: Notes App](<theory/Assignment/NotesApp>) | Create, edit, delete and search notes saved in localStorage. |
 | [Assignment 2: PostgreSQL JSONB](<theory/Assignment/Assignment2>) | Use JSONB in PostgreSQL and compare with MongoDB. |
+
+## PBL Assignment
+
+[PBL Assignment: Student Management API, from Docker to CI/CD](https://github.com/Devanshpurohit17/Backend-PBL) is in its own repository, because the course asks for a new repository to test GitHub Actions.
 
 ## Interface design
 

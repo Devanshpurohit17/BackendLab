@@ -25,6 +25,7 @@ DATA = Path(__file__).resolve().parent / "data"
 REPO = "https://github.com/Devanshpurohit17/BackendLab"
 SITE = "https://devanshpurohit17.github.io/BackendLab/"
 PY = sys.executable
+PBL_REPO = "https://github.com/Devanshpurohit17/Backend-PBL"
 OUT = json.loads((DATA / "outputs.json").read_text(encoding="utf8"))
 SQL = json.loads((DATA / "sql.json").read_text(encoding="utf8"))
 AI = "The code and written answers in this repository were generated with the help of an AI tool, as disclosed under the course AI policy."
@@ -68,10 +69,12 @@ ITEMS = [
     ("theory/Lecture26_Django_Framework", LEC, "Lecture 26: Django framework", "Create a Django project that returns JSON.", DJ, None, ""),
     ("theory/Lecture29_Django_Testing_Debugging", LEC, "Lecture 29: Django testing and debugging", "Test views, a model and a mocked external service.", "pip install -r requirements.txt\npython manage.py test", None, ""),
     ("theory/Lecture_37_Deployment_Environments", LEC, "Lecture 37: Deployment environments", "Read settings and secrets from environment variables.", "npm install\ncp .env.example .env\nnpm start", None, ""),
-    ("theory/Lecture_39_Docker_Practical", LEC, "Lecture 39: Docker practical", "Containerize the same Student API in FastAPI and Express.", "docker build -t student-api-fastapi:1.0 fastapi-app\ndocker run -d --name student-fastapi -p 8000:8000 student-api-fastapi:1.0\ndocker build -t student-api-express:1.0 express-app\ndocker run -d --name student-express -p 3000:3000 student-api-express:1.0", "", ""),
-    ("theory/Docker_Express_Practical", LEC, "Docker Express practical", "Run an Express app using a Dockerfile and Docker Compose.", "docker compose up --build", "", ""),
+    ("theory/Lecture_39_Docker_Practical", LEC, "Lecture 39: Docker practical", "Containerize the same Student API in FastAPI and Express.", "docker build -t student-api-fastapi:1.0 fastapi-app\ndocker run -d --name student-fastapi -p 8000:8000 student-api-fastapi:1.0\ndocker build -t student-api-express:1.0 express-app\ndocker run -d --name student-express -p 3000:3000 student-api-express:1.0", None, ""),
+    ("theory/Docker_Express_Practical", LEC, "Docker Express practical", "Run an Express app using a Dockerfile and Docker Compose.", "docker compose up --build", None, ""),
+    ("theory/Docker_Basic_Commands", LEC, "Docker basic commands", "Run containers, map ports, use networks and volumes, then build, save, load and commit an nginx image.", "bash commands.sh | tee output.txt\n# Windows: run it in Git Bash with Docker Desktop running", None, ""),
 ]
 LIVE = {
+    "theory/Docker_Basic_Commands": lambda: (ROOT / "theory/Docker_Basic_Commands/output.txt").read_text(encoding="utf8").strip(),
     "lab/Experiment 5": lambda: "\n".join(sh("lab/Experiment 5", "node", f) for f in ("script.js", "script2.js", "library.js")),
     "lab/Experiment15_Django_Todo_App": lambda: sh("lab/Experiment15_Django_Todo_App", PY, "manage.py", "test", "-v", "2").split("System check")[-1],
     "theory/Lecture29_Django_Testing_Debugging": lambda: sh("theory/Lecture29_Django_Testing_Debugging", PY, "manage.py", "test", "-v", "2").split("System check")[-1],
@@ -88,7 +91,7 @@ TOPICS = [("Web fundamentals", "HTML5, CSS, JavaScript, ES6, the DOM and browser
           ("Node.js and Express", "Routing, EJS templates, forms, sessions, cookies and HTTP.", "Experiments 12, 12B · Lectures 3 to 8"),
           ("Databases", "SQL, MongoDB, schema design, normalization, data modeling and JSONB.", "Experiment 13A · Lectures 13 to 15 · Assignment 2"),
           ("Python frameworks", "FastAPI REST APIs, Flask, Django apps, the admin and testing.", "Experiment 15 · Lectures 5, 19, 26, 29"),
-          ("Deployment", "Environment variables, configuration and Docker containers.", "Lectures 37 and 39")]
+          ("Deployment", "Environment variables, Docker containers, Compose and CI/CD.", "Lectures 37 and 39 · Docker hands-on · PBL")]
 
 
 def files_of(folder):
@@ -147,7 +150,6 @@ for it in items:
         md += "\n## Screenshots\n\n" + "\n\n".join(f"![{Path(s).stem.replace('-', ' ')}](<{s}>)" for s in it["shots"]) + f"\n\n{DESIGN}\n"
     if it["out"]: md += f"\n## Output\n\n```text\n{it['out']}\n```\n"
     if it["live"]: md += f"\n## Live page\n\n{SITE}{url(it['folder'])}/{it['live']}\n"
-    if "Docker" in it["folder"]: md += "\n## Output\n\nThe Docker output has not been recorded yet.\n"
     if "39_Docker" in it["folder"]:
         md += ("\n## Test commands\n\n```text\ncurl http://localhost:8000/health\ncurl http://localhost:8000/students\ncurl http://localhost:3000/health\ncurl http://localhost:3000/students\n```\n\n"
                "## Common problem and solution\n\nIf the API is unreachable, the server may be bound to `127.0.0.1`. Inside a container it must listen on `0.0.0.0`.\n")
@@ -226,8 +228,6 @@ for i, it in enumerate(items):
         f'<li><a href="{REPO}/blob/main/{url(it["folder"])}/{url(f)}">{e(f)}</a></li>' for f in it["files"]) + "</ul></section>"
     if it["out"]:
         body += f'<section class="site-block"><h2>Output</h2><div class="wb-console"><div class="wb-console-bar"><i></i><i></i><i></i>recorded output</div><pre>{e(it["out"])}</pre></div></section>'
-    elif "Docker" in it["folder"]:
-        body += '<section class="site-block"><h2>Output</h2><p class="wb-empty">The Docker output has not been recorded yet.</p></section>'
     body += "</div>\n<nav class=\"site-pager\" aria-label=\"More items\">"
     body += (f'<a class="wb-card link" href="{prev_it["slug"]}.html"><span class="wb-label">Previous</span>{e(prev_it["title"])}</a>' if prev_it else "<span></span>")
     body += (f'<a class="wb-card link next" href="{next_it["slug"]}.html"><span class="wb-label">Next</span>{e(next_it["title"])}</a>' if next_it else "<span></span>")
@@ -300,7 +300,9 @@ Server running at <span class="c-acc">http://localhost:3000</span>
   <span class="site-count" id="count" aria-live="polite"></span>
 </div></div>
 <div class="wb-main site-landing">
-{sections_html}<div class="wb-empty" id="empty" hidden>Nothing matches. <button type="button" class="ghost sm" id="reset">Clear filters</button></div>
+{sections_html}<section class="site-dir site-pbl" id="pbl"><div class="site-dir-head"><h2>PBL Assignment</h2><p>Kept in its own repository, because its GitHub Actions pipeline needs one</p></div>
+<a class="wb-card link site-pbl-card" href="{PBL_REPO}"><span class="site-card-kicker">Unit 4 · PBL tasks 1 to 5</span><h3>Student Management API, from Docker to CI/CD</h3><p class="wb-muted">My Lecture 19 FastAPI app with a Dockerfile, Docker Compose, automationTesting.py (29 checks) and a GitHub Action that tests, builds and pushes the image to Docker Hub.</p><ul class="site-tags"><li>FastAPI</li><li>SQLite</li><li>Docker</li><li>GitHub Actions</li></ul><span class="site-live">Open the PBL repository {ARROW}</span></a></section>
+<div class="wb-empty" id="empty" hidden>Nothing matches. <button type="button" class="ghost sm" id="reset">Clear filters</button></div>
 <p class="site-note">This site has {len(items)} items and {n_shots} screenshots.</p>
 </div>
 </main>
@@ -312,6 +314,8 @@ md = (f"# Backend Development (CSFS3008P)\n\nDevansh Purohit, SAP ID 590017030\n
       "![The website on a desktop](<assets/screenshots/site.png>)\n\n")
 for key, anchor, heading, sub in SECTIONS:
     md += f"\n## {heading}\n\n| Work | Aim |\n|---|---|\n" + "".join(f"| [{it['title']}](<{it['folder']}>) | {it['aim']} |\n" for it in items if it["section"] == key)
+md += (f"\n## PBL Assignment\n\n[PBL Assignment: Student Management API, from Docker to CI/CD]({PBL_REPO}) is in its own repository, "
+       "because the course asks for a new repository to test GitHub Actions.\n")
 md += ("\n## Interface design\n\nEvery page uses **Workbench**, one design system written for this repository: a charcoal-navy dark theme and a light theme, "
        "mint, amber and coral accents, a system font with a monospace font for code, cards, forms, tables, badges and short transitions. "
        "It follows the system light/dark setting, has a theme switch, works on phones, and turns motion off when the system asks for reduced motion.\n\n"

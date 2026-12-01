@@ -100,3 +100,8 @@ body.site .site-pager .next { text-align: right; }
   body.site .site-pager { grid-template-columns: 1fr; }
   body.site .site-pager .next { text-align: left; }
 }
+
+/* PBL link on the landing page */
+body.site .site-pbl-card { display: flex; flex-direction: column; gap: 8px; max-width: 720px; border-left: 0; }
+body.site .site-pbl-card h3 { margin: 0; color: var(--fg); }
+body.site .site-pbl-card p { margin: 0; }
